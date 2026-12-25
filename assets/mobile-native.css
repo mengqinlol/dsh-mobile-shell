@@ -1,0 +1,40 @@
+/* dsh-mobile-shell: native locks for DSH >= 0.3.0.
+ *
+ * rc.5 ships its own responsive layout (off-canvas drawer, full-width columns,
+ * 16px fields) - so nothing here touches geometry. It only brings back the two
+ * guards the legacy stylesheet used to provide and that the native layout left
+ * on its defaults:
+ *
+ *   1. the page must not be a scroll / rubber-band surface: only the inner
+ *      conversation scroller pans, and reaching its ends must not chain the
+ *      gesture to the document (that bounce is what made it look like the
+ *      whole screen moved and caused mis-taps);
+ *   2. no double-tap zoom: `touch-action: manipulation` removes it while
+ *      leaving panning alone. Pinch is blocked by shell.js (viewport meta +
+ *      gesturestart), the same way the legacy mode did.
+ *
+ * Pinch-zoom on iOS ignores user-scalable=no since iOS 10, so the script's
+ * gesturestart guard is the one that matters there.
+ */
+@media (max-width: 820px) {
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  /* inner scrollers: keep the rubber band inside them */
+  [class*="_scrollArea"],
+  [class*="_scrollBody"],
+  [data-conversation-content] {
+    overscroll-behavior-y: contain;
+  }
+
+  /* horizontal strips (tabs, code blocks) may pan sideways but must not
+     chain to the page's horizontal bounce */
+  [role="tablist"],
+  pre {
+    overscroll-behavior-x: contain;
+  }
+}

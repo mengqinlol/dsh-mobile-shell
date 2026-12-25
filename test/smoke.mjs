@@ -112,6 +112,9 @@ assert.ok(nativeOut.includes("__dshMobileNative=true"), "native mode flag missin
 // shell.js still mentions --dsh-keyboard-inset in its (skipped) code, so look for
 // the stylesheet's own banner instead.
 assert.ok(!nativeOut.includes("Mobile layout fixes for the DSH Web GUI"), "legacy mobile stylesheet must be omitted on DSH >= 0.3.0");
+assert.ok(nativeOut.includes("native locks for DSH >= 0.3.0"), "native zoom / overscroll locks missing");
+assert.ok(nativeOut.includes("touch-action: manipulation"), "double-tap zoom guard missing");
+assert.ok(nativeOut.includes("overscroll-behavior-y: contain"), "scroller overscroll guard missing");
 assert.ok(nativeOut.includes("crypto.randomUUID"), "polyfill must stay in native mode");
 assert.ok(nativeOut.includes("__dshMobileShell"), "shell script (extra tabs) must stay in native mode");
 assert.equal(taps[0](nativeOut), nativeOut, "native index tap is not idempotent");

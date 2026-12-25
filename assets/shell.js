@@ -59,11 +59,11 @@
     removeScrim();
   }
 
-  // ── legacy mobile fixes (skipped on DSH 0.3.0+, which has its own) ─────
-  if (!NATIVE) {
-  // iOS Safari ignores user-scalable=no since iOS 10, so the focus-zoom fix is
-  // the 16px field size in CSS; this still stops Android/Chrome pinch-zoom and
-  // keeps the layout viewport stable.
+  // ── zoom lock (every DSH version) ──────────────────────────────────────
+  // The native rc.5 viewport meta is just "width=device-width, initial-scale=1",
+  // so pinch / double-tap zoom came back. Restore the lock the legacy CSS+script
+  // provided: pin the viewport meta, and on iOS (which has ignored
+  // user-scalable=no since iOS 10) cancel the pinch gesture itself.
   var viewportMeta = document.querySelector('meta[name="viewport"]');
   if (viewportMeta !== null) {
     viewportMeta.setAttribute(
@@ -74,7 +74,10 @@
   document.addEventListener("gesturestart", function (event) {
     event.preventDefault();
   }, { passive: false });
+  // (double-tap zoom is handled in CSS: touch-action: manipulation)
 
+  // ── legacy mobile fixes (skipped on DSH 0.3.0+, which has its own) ─────
+  if (!NATIVE) {
   // ── keyboard-aware inset ───────────────────────────────────────────────
   // iOS reports the keyboard only through visualViewport, and it reports
   // intermediate values while the keyboard animates. Shrinking the shell to
