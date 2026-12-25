@@ -14,6 +14,13 @@ plus a cookie-authenticated workspace file browser with download and
 ![悬浮抽屉](docs/drawer.png)
 ![对话](docs/chat.png)
 
+> **DSH 0.3.0+ 兼容（0.6.0）**：新版自带响应式移动端布局（离屏抽屉 + 遮罩、铺满宽度的列、
+> 触控尺寸的输入框）。插件从页面内嵌的 `release.version` 自动识别版本：≥ 0.3.0 时
+> **不再注入旧版 `mobile-fix.css`**（它会把网格钉成 `56px …`，在新版里多出一条空列、把页面挤成 334px），
+> `shell.js` 进入 native 模式——只保留 `crypto.randomUUID` polyfill、「不自动聚焦输入框」以及
+> 「工作区文件 / Qwen」两个额外标签；侧栏、遮罩、键盘、旋转交回给 DSH 原生处理。
+> 0.2.x 的旧版 DSH 仍走原来的整套旧式补丁（`__dshMobileNative=false`）。
+
 ---
 
 ## 为什么需要它

@@ -11,3 +11,12 @@
     - id: mobile-shell
       name: 'dsh-mobile-shell'
       inject: [webServer, connection, workspaceRegistry]
+    - id: qwen-service
+      name: 'dsh-mobile-shell/lib/qwen-service.js'
+      inject: [connection]
+    - id: qwen-stats
+      name: 'dsh-mobile-shell/lib/qwen-stats.js'
+      inject: [connection]
+    - id: qwen-affinity-proxy
+      name: 'dsh-mobile-shell/lib/qwen-affinity-proxy.js'
+      inject: []

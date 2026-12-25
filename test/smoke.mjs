@@ -102,6 +102,23 @@ assert.ok(html.includes("--dsh-keyboard-inset"), "mobile stylesheet is stale/emp
 assert.ok(!html.includes("data-lan-device"), "upstream typography layer must not be injected");
 assert.equal(taps[0](html), html, "index tap is not idempotent");
 
+// DSH 0.3.0+ ships its own responsive mobile layout: the legacy stylesheet must
+// not be injected there (it pinned the grid to "56px ..." and squeezed the page),
+// while the polyfill and the extra tabs (shell.js) are still needed.
+const nativeHtml =
+	'<html><head><script>window["__DSH_BOOT__"] = {"rev":"x","release":{"version":"0.3.0-rc.5"}};</script></head><body></body></html>';
+const nativeOut = taps[0](nativeHtml);
+assert.ok(nativeOut.includes("__dshMobileNative=true"), "native mode flag missing for DSH >= 0.3.0");
+// shell.js still mentions --dsh-keyboard-inset in its (skipped) code, so look for
+// the stylesheet's own banner instead.
+assert.ok(!nativeOut.includes("Mobile layout fixes for the DSH Web GUI"), "legacy mobile stylesheet must be omitted on DSH >= 0.3.0");
+assert.ok(nativeOut.includes("crypto.randomUUID"), "polyfill must stay in native mode");
+assert.ok(nativeOut.includes("__dshMobileShell"), "shell script (extra tabs) must stay in native mode");
+assert.equal(taps[0](nativeOut), nativeOut, "native index tap is not idempotent");
+const oldVersionHtml = '<html><head><script>window["__DSH_BOOT__"] = {"release":{"version":"0.2.1-rc.3"}};</script></head><body></body></html>';
+assert.ok(taps[0](oldVersionHtml).includes("Mobile layout fixes for the DSH Web GUI"), "legacy DSH 0.2.x still gets the stylesheet");
+assert.ok(taps[0](oldVersionHtml).includes("__dshMobileNative=false"), "legacy mode must not set the native flag");
+
 // ------------------------------------------------------------------- routes ----
 
 assert.equal(routes.size, 5, "expected five workspace routes");
