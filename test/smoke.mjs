@@ -115,6 +115,8 @@ assert.ok(!nativeOut.includes("Mobile layout fixes for the DSH Web GUI"), "legac
 assert.ok(nativeOut.includes("native locks for DSH >= 0.3.0"), "native zoom / overscroll locks missing");
 assert.ok(nativeOut.includes("touch-action: manipulation"), "double-tap zoom guard missing");
 assert.ok(nativeOut.includes("overscroll-behavior-y: contain"), "scroller overscroll guard missing");
+assert.ok(nativeOut.includes("[data-dsh-qwen-panel]"), "Qwen panel stylesheet must be injected in native mode too");
+assert.ok(html.includes("[data-dsh-qwen-panel]"), "Qwen panel stylesheet must be injected in legacy mode too");
 assert.ok(nativeOut.includes("crypto.randomUUID"), "polyfill must stay in native mode");
 assert.ok(nativeOut.includes("__dshMobileShell"), "shell script (extra tabs) must stay in native mode");
 assert.equal(taps[0](nativeOut), nativeOut, "native index tap is not idempotent");
