@@ -37,4 +37,43 @@
   pre {
     overscroll-behavior-x: contain;
   }
+
+  /* ── dsh-minimax-usage (third-party plugin) ───────────────────────────────
+     Its quota popup (.mxu_inline_tip) is a desktop hover card: 296px wide,
+     absolutely anchored right:0 above the 70px widget. On a 390px phone the
+     widget sits around x=153..223, so the card spans -73..223 and its left
+     third is cut off the screen. Turn it into a viewport-anchored bottom sheet
+     on narrow screens, scrollable, and leave everything else to the plugin. */
+  .mxu_inline_tip {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(62dvh, calc(100dvh - 32px)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    pointer-events: auto !important;
+    z-index: 1000 !important;
+    border-radius: 18px !important;
+    padding: 14px 15px 12px !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .45) !important;
+  }
+
+  /* the plugin's overlay token resolves to a washed-out grey in DSH 0.3's dark
+     theme; give the dark sheet a solid surface and slightly roomier text */
+  body[data-ds-dark-theme] .mxu_inline_tip {
+    background: #1f1f22 !important;
+    color: #f5f5f7 !important;
+    border-color: rgba(255, 255, 255, .1) !important;
+  }
+  .mxu_inline_tip .mxu_inline_tip_title { font-size: 13.5px; }
+  .mxu_inline_tip .mxu_inline_tip_sub,
+  .mxu_inline_tip .mxu_inline_tip_live { font-size: 11px; }
+  .mxu_inline_tip .mxu_inline_account_name { font-size: 12px; }
+  .mxu_inline_tip .mxu_inline_metric { font-size: 11px; }
+  .mxu_inline_tip .mxu_inline_metric b { font-size: 11px; }
+  .mxu_inline_tip .mxu_inline_hint { font-size: 10.5px; }
 }
